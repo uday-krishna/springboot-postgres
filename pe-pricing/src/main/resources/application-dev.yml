@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    password: root
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+eureka:
+  instance:
+    prefer-ip-address: false
+  client:
+    fetch-registry: true
+    register-with-eureka: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+# actuator properties
+management:
+  endpoints:
+    web:
+      exposure:
+        # Exposes ALL available endpoints (e.g.http://localhost:8080/actuator/info, health, info, beans, mappings, etc.)
+        include: "health,info" 
+      # Optional: Change the base path from /actuator to something else
+      # base-path: /manage
